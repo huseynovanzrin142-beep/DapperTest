@@ -70,6 +70,38 @@ WHERE Id=@PId",
             if (rowAffected > 0) Console.WriteLine("Player updated succesfully");
         }
     }
+
+        public static int GetMin() 
+    {
+        using var conn = new SqlConnection(ConnectionString);
+        var min = conn.ExecuteScalar<int>(@"SELECT MIN(P.Score)
+FROM Players AS P");
+       return min;
+    }
+
+    public static int GetMax()
+    {
+        using var conn = new SqlConnection(ConnectionString);
+        var max = conn.ExecuteScalar<int>(@"SELECT MAX(P.Score)
+FROM Players AS P");
+        return max;
+    }
+
+    public static int GetCount()
+    {
+        using var conn = new SqlConnection(ConnectionString);
+        var count = conn.ExecuteScalar<int>(@"SELECT COUNT(P.Score)
+FROM Players AS P");
+        return count;
+    }
+
+    public static double GetAvg()
+    {
+        using var conn = new SqlConnection(ConnectionString);
+        var avg = conn.ExecuteScalar<double>(@"SELECT AVG(P.Score)
+FROM Players AS P");
+        return avg;
+    }
     static void Main(string[] args)
     {
         var players = GetPlayers();
@@ -93,5 +125,17 @@ WHERE Id=@PId",
             IsStar = true
         };
         Insert(player);
+
+         var result = GetMin();
+ Console.WriteLine($"MIN - {result}");
+
+ var result2 = GetMax();
+ Console.WriteLine($"MAX - {result2}");
+
+ var result3 = GetAvg();
+ Console.WriteLine($"AVG - {result3}");
+
+ var result4 = GetCount();
+ Console.WriteLine($"COUNT - {result4}");
     }
 }
